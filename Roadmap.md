@@ -18,7 +18,6 @@ This document outlines the planned development cycle for Bonfire. As with any we
 - Basic CRUD generation
 - Code Generation Engine
 - Default, flexible front-end template.
-- Customizable User Profile fields
 
 ## v0.3
 
@@ -26,6 +25,7 @@ This document outlines the planned development cycle for Bonfire. As with any we
 - Basic SEO
 - Module Management (Using Sparks plus a custom Sparks for Bonfire-specific, [[http://getsparks.org]]).
 - Snippets Module
+- Customizable User Profile fields
 
 ## v0.4
 
