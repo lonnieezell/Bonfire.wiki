@@ -1,6 +1,6 @@
 # Bonfire Guides
 
-These guides are intended to make you immediately productive with Bonfire, and help you understand how all of the pieces fit together.
+These guides are intended to make you immediately productive with Bonfire, and help you understand how all of the pieces fit together. These guides apply to version 0.6 of the software and may contain errors. If you find some, feel free to fix them or add new pages.
 
 ## Start Here
 
