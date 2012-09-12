@@ -1,5 +1,3 @@
-## 1 Installing Bonfire
-
 Bonfire has a simple installation script that is designed to help you, the developer, get up and running with a minimum of fuss.  It is not designed to be used for an end product that you distribute.  Installation is a simple process mainly composed of uploading your files and running through a quick 2-step install.
 
 ### 1.1 Upload Your Files
