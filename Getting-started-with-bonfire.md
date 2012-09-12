@@ -152,21 +152,21 @@ To make sure that your blog shows up in the admin area, we need to create a conf
 
 Create a new file in your new <tt>config</tt> folder, called <tt>config.php</tt>.
 
-{% geshi "PHP" use_classes %}
-$config['module_config'] = array(
-    'name'          => 'Blog',          
-    'description'   => 'A Simple Blog Example',
-    'author'        => 'Your Name',     
-    'homepage'      => 'http://...',    
-    'version'       => '1.0.1',         
-    'menu'          => array(           
-        'context'   => 'path/to/view'
-    ),
-    'weights'		=> array(
-    	'context'	=> weight
-    )
-);
-{% endgeshi %}
+```php
+	$config['module_config'] = array(
+	    'name'          => 'Blog',          
+	    'description'   => 'A Simple Blog Example',
+	    'author'        => 'Your Name',     
+	    'homepage'      => 'http://...',    
+	    'version'       => '1.0.1',         
+	    'menu'          => array(           
+	        'context'   => 'path/to/view'
+	    ),
+	    'weights'		=> array(
+	    	'context'	=> weight
+	    )
+	);
+```
 
 Not all of these settings will be used for the Blog module, but you should understand how they work. 
 
@@ -190,27 +190,27 @@ In order to manage your blog, we will create a new entry under the Content menu 
 
 Create a new controller, <tt>blog/controllers/content.php</tt>. Each context uses a controller of the same name. In this case we want to create some actions for the Content Context, so we create a controller named <tt>content.php</tt>.
 
-{% geshi "PHP" use_classes %}
-class Content extends Admin_Controller {
-
-	public function __construct() 
-	{
-		parent::__construct();
+```php
+	class Content extends Admin_Controller {
+	
+		public function __construct() 
+		{
+			parent::__construct();
+			
+			Template::set('toolbar_title', 'Manage Your Blog');
+		}
 		
-		Template::set('toolbar_title', 'Manage Your Blog');
+		//--------------------------------------------------------------------
+		
+		public function index() 
+		{
+			Template::render();
+		}
+		
+		//--------------------------------------------------------------------
+		
 	}
-	
-	//--------------------------------------------------------------------
-	
-	public function index() 
-	{
-		Template::render();
-	}
-	
-	//--------------------------------------------------------------------
-	
-}
-{% endgeshi %}
+```
 
 Notice that the class is named the same as the Context, also, and it extends from <tt>Admin_Controller</tt>. The Admin_Controller is one of several controllers provided by Bonfire to take care of a few functions for you. In this case, the controller makes sure that we are logged in, sets up pagination defaults, sets the theme to the admin theme, and gets our form_validation library loaded and setup so that it works properly with HMVC.
 
@@ -218,9 +218,9 @@ In the <tt>__construct()</tt> method we are doing one thing currently, and that 
 
 The <tt>index()</tt> method is the method that will be called by default when you click on the <tt>Blog</tt> menu item. We use the Template library's <tt>render()</tt> method to display the view for this page. By default, this will look for a view in the module's views folder under the context name and method name. In this case, it would be searching for <tt>blog/views/content/index.php</tt>. Create that file now.
 
-{% geshi "PHP" use_classes %}
+```html+php
 <h1>Blog Index</h1>
-{% endgeshi %}
+```
 
 We are keeping it simple just to make sure everything is in working order for now. 
 
@@ -232,7 +232,7 @@ In order to view any posts, we will need to create a model that interacts with t
 
 Create a new model file at <tt>blog/models/post_model.php</tt>.
 
-{% geshi "PHP" use_classes %}
+```php
 class Post_model extends MY_Model {
 
 	protected $table		= 'posts';
@@ -245,7 +245,7 @@ class Post_model extends MY_Model {
 	//---------------------------------------------------------------
 
 }
-{% endgeshi %}
+```
 
 This is everything needed to get some pretty flexible CRUD setup and running for your post model.
 
@@ -269,7 +269,7 @@ With the settings above, our post_model will:
 
 Since the post_model will be used in nearly every method in our content controller, we will autoload it in the controller's <tt>__construct()</tt> method.
 
-{% geshi "PHP" use_classes %}
+```php
 public function __construct() 
 {
 	parent::__construct();
@@ -278,7 +278,7 @@ public function __construct()
 	
 	Template::set('toolbar_title', 'Manage Your Blog');
 }
-{% endgeshi %}
+```
 
 ### 5.5 Migrations
 
@@ -288,7 +288,7 @@ Migrations are simply a set of commands that are run to make changes to the data
 
 Create a new file at <tt>blog/migrations/001_Initial_tables.php</tt>.
 
-{% geshi "PHP" use_classes %}
+```php
 class Migration_Initial_tables extends Migration {
 
 	public function up() 
@@ -319,7 +319,7 @@ class Migration_Initial_tables extends Migration {
 	//--------------------------------------------------------------------
 	
 }
-{% endgeshi %}
+```
 
 The <tt>up()</tt> method is ran whenever this migration is 'installed'. The <tt>down()</tt> method is ran whenever the migration is 'un-installed'. 
 
@@ -331,11 +331,11 @@ To install this migration, navigate to Developer / Database / Migrations. Click 
 
 It's now time to expand our blog's content index method to show us a list of all posts in the system. Add the following lines to the <tt>index()</tt> method of the <tt>content</tt> controller, before the <tt>Template::render()</tt> method.
 
-{% geshi "PHP" use_classes %}
+```php
 $posts = $this->post_model->where('deleted', 0)->find_all();
 	
 Template::set('posts', $posts);
-{% endgeshi %}
+```
 
 This calls our <tt>post_model</tt>'s <tt>find_all()</tt> method to retrieve all posts in the system. However, we don't want any deleted posts, so we filter those out with the <tt>where()</tt> method. 
 
@@ -343,7 +343,7 @@ We then use the Template class' <tt>set()</tt> method to make the data available
 
 Edit your index.php view file to reflect the following: 
 
-{% geshi "PHP" use_classes %}
+```html+php
 <div class="admin-box">
 	<h3>Blog Posts</h3>
 
@@ -395,7 +395,7 @@ Edit your index.php view file to reflect the following:
 
 	<?php echo form_close(); ?>
 </div>
-{% endgeshi %}
+```
 
 This creates a table that will list each blog post, if any exist. If they don't then a notice will be displayed. 
 
@@ -407,7 +407,7 @@ Now we just need a way to create new posts. Let's start by creating a new sub-me
 
 First, we create a view file holds the menu itself. Create a new file at <tt>blog/views/content/sub_nav.php</tt>.
 
-{% geshi "PHP" use_classes %}
+```html+php
 <ul class="nav nav-pills">
 	<li <?php echo $this->uri->segment(4) == '' ? 'class="active"' : '' ?>>
 		<a href="<?php echo site_url(SITE_AREA .'/content/blog') ?>">Posts</a>
@@ -416,13 +416,13 @@ First, we create a view file holds the menu itself. Create a new file at <tt>blo
 		<a href="<?php echo site_url(SITE_AREA .'/content/blog/create') ?>">New Post</a>
 	</li>
 </ul>
-{% endgeshi %}
+```
 
 Each link in this list will take us to a method within our content controller. We also check the url to see if this is an active link or not.
 
 To make this menu show up, we need to add it to our content controller's <tt>__construct()</tt> method.
 
-{% geshi "PHP" use_classes %}
+```php
 public function __construct() 
 	{
 		parent::__construct();
@@ -432,7 +432,7 @@ public function __construct()
 		Template::set('toolbar_title', 'Manage Your Blog');
 		Template::set_block('sub_nav', 'content/sub_nav');
 	}
-{% endgeshi %}
+```
 
 Reload your page in the admin area, and you will see the new menu appear. Clicking on 'New Post' throws an error since we haven't created that method yet. We will do that next. 
 
@@ -442,20 +442,20 @@ We will start things simple by just displaying the form to create a new post, th
 
 Create a new <tt>create()</tt> in your content controller.
 
-{% geshi "PHP" use_classes %}
+```php
 public function create() 
 {
 	Template::set('toolbar_title', 'Create New Post');
 	Template::set_view('content/post_form');
 	Template::render();
 }
-{% endgeshi %}
+```
 
 This sets the <tt>toolbar_title</tt> of the page, says that we want to use the view named <tt>views/content/post_form.php</tt>, and renders the form. 
 
 Now we need create the form itself. We're using a file called <tt>post_form</tt> because we want to be able to use the form for both the create and edit pages. 
 
-{% geshi "PHP" use_classes %}
+```html+php
 <div class="admin-box">
 	<h3>New Post</h3>
 	
@@ -496,7 +496,7 @@ Now we need create the form itself. We're using a file called <tt>post_form</tt>
 	
 	<?php echo form_close(); ?>
 </div>
-{% endgeshi %}
+```
 
 Most of this is straight-forward. I do want to point out that for the values, we are checking whether a <tt>$post</tt> value is set or not, and then uses the form helper's <tt>set_value()</tt> method to set the value in the case of errors on the form.
 
@@ -506,7 +506,7 @@ We also use the form_validation library's <tt>form_error()</tt> function to setu
 
 Now, let's actually make it functional. In your content controller, add the following method: 
 
-{% geshi "PHP" use_classes %}
+```php
 private function save_post($type='insert', $id=null) 
 {
 	$this->form_validation->set_rules('title', 'Title', 'required|trim|strip_tags|xss_clean');
@@ -539,11 +539,11 @@ private function save_post($type='insert', $id=null)
 }
 
 //--------------------------------------------------------------------
-{% endgeshi %}
+```
 
 And then modify the <tt>create()</tt> method to look like: 
 
-{% geshi "PHP" use_classes %}
+```php
 public function create() 
 {
 	if ($this->input->post('submit'))
@@ -559,7 +559,7 @@ public function create()
 	Template::set_view('content/post_form');
 	Template::render();
 }
-{% endgeshi %}
+```
 
 What we've done here is to create a single method that can handle both creating and updating of a single post, <tt>save_post()</tt>. This method runs any form validation on the inputs and then saves the post. In the <tt>create()</tt> method we check to see if the form was submitted and tries saving it, if so. On a successful save, we're redirected back to the main posts listing.
 
@@ -567,7 +567,7 @@ What we've done here is to create a single method that can handle both creating 
 
 Editing our posts is very simple to do now. Simply add the following <tt>edit_post()</tt> method to your controller and you're up and running: 
 
-{% geshi "PHP" use_classes %}
+```php
 public function edit_post($id=null) 
 {
 	if ($this->input->post('submit'))
@@ -585,7 +585,7 @@ public function edit_post($id=null)
 	Template::set_view('content/post_form');
 	Template::render();
 }
-{% endgeshi %}
+```
 
 ## 6 The Public Context
 
@@ -593,7 +593,7 @@ Now that we have basic administration pages in place, it's time to actually let 
 
 Create a new file, <tt>modules/blog/controllers/blog.php</tt>
 
-{% geshi "PHP" use_classes %}
+```php
 class Blog extends Front_Controller {
 
 	public function __construct() 
@@ -617,7 +617,7 @@ class Blog extends Front_Controller {
 	//--------------------------------------------------------------------
 	
 }
-{% endgeshi %}
+```
 
 This is just a typical CodeIgniter controller, which means that anything you can do in straight CodeIgniter, you can do here. 
 
@@ -625,7 +625,7 @@ In this case, we're loading our model in the constructor, since we know that we'
 
 Then, it looks for a view file at <tt>blog/views/index.php</tt>. Create that file now.
 
-{% geshi "PHP" use_classes %}
+```html+php
 <?php if (isset($posts) && is_array($posts) && count($posts)) :?>
 
 	<?php foreach ($posts as $post) :?>
@@ -641,7 +641,7 @@ Then, it looks for a view file at <tt>blog/views/index.php</tt>. Create that fil
 		No Posts were found.
 	</div>
 <?php endif; ?>
-{% endgeshi %}
+```
 
 This is a very simple view, but should be enough to give you an understanding. 
 
