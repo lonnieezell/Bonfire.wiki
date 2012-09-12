@@ -7,20 +7,14 @@ These guides are intended to make you immediately productive with Bonfire, and h
 [[Getting Started With Bonfire]]  
 [[Installing Bonfire]]
 
-## Models
+## Basic Concepts
 
 [[Bonfire Models]]  
-[[Bonfire Migrations]]
-
-## Controllers
-
+[[Bonfire Migrations]]  
 [[Bonfire Controllers]]  
-[[Contexts]]
-
-## Views 
-
+[[Contexts]]  
 [[Layouts and Views]]  
-[[Working With Assets]]
+[[Working With Assets]]  
 
 ## Security
 
