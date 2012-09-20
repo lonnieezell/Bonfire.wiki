@@ -46,12 +46,22 @@ Permissions in Bonfire are modeled after the excellent and easily-understandable
 <a name="naming"></a>
 ## 2.1 Naming Permissions
 
-Permissions are named based on three parts:
+Permissions are named based on three parts.  Core Bonfire permissions follow this format:
 
-    context.module.action
+    Site.action.permission
+    e.g. Site.Signin.Allow
 
-* **Context** can be one of several things depending on your needs.  By default, Bonfire’s permissions typically use Bonfire or Site as the context.  This helps to separate permissions away from your app’s/module’s custom permissions.  Other suggested naming schemes are to use your AppName or the ModuleName for the context.
-* **Module** is typically the name of your module, or a portion of it.  For example, the Bonfire context provides permissions for Roles, Users, Database, Emailer and Logs.  The Site context provides a ‘module’ for each context to restrict who can actually view the Context in the admin UI.
+Bonfire Core modules use the following naming convention ("Bonfire" is always used as the first part):
+
+    Bonfire.module.action
+    e.g. Bonfire.Roles.View
+
+In non-core modules (Modules you create or by the Code Builder) the naming follows this format:
+
+    module.context.action
+
+* **Module** is typically the name of your module, or a portion of it.
+* **Context** can be one of several things depending on your needs.
 * **Action** is a single action that can be checked.  Common actions are View, Add, and Manage, but can be whatever you need. Common actions are Manage, View, Edit, Delete.
 
 
