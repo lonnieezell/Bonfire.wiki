@@ -4,11 +4,12 @@
 
 - Updated CodeIgniter to version 2.1.2
 
-- #598 Fix wording of password help field for number required
-- #557 When logging in, check the user isn't banned
-- #489 users list: form buttons only worked for English users
-- #580 Portugese language for activities module
-- #583 Set display_name when entered in the self-service user registration form
+Bugs:
+- #598 - Fix wording of password help field for number required
+- #557 - When logging in, check the user isn't banned
+- #489 - users list: form buttons only worked for English users
+- #580 - Portugese language for activities module
+- #583 - Set display_name when entered in the self-service user registration form
 
 ...
 - user module: deactivate() shouldn't send "user activated" email
