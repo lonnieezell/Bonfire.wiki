@@ -1,6 +1,6 @@
 ## Under development
 
-### develop branch / 0.7-dev
+### develop branch - 0.7-dev
 
 - Updated CodeIgniter to version 2.1.2
 
@@ -11,18 +11,23 @@ Bugs:
 - #580 - Portugese language for activities module
 - #583 - Set display_name when entered in the self-service user registration form
 
-...
-- user module: deactivate() shouldn't send "user activated" email
-- user module: deactivate() should not show an error when it succeeds
+- Template::redirect() - fix escaping of url [XSS?]
+- builder generated index_front: escape values from user-editable data [XSS]
+- users auth library: fix has_permission() when called with a role parameter
+- users module: deactivate() shouldn't send "user activated" email
+- users module: deactivate() should not show an error when it succeeds
 - default theme: don't show "Sign up" link if auth.allow_register==FALSE
-- user login: don't show error when auth.allow_register==FALSE
-- user forgotten password: fix "Cannot find that email in our records" message
+- users login: don't show error when auth.allow_register==FALSE
+- users forgotten password: fix "Cannot find that email in our records" message
 
 #### Upgrade notes
 
-- insert note here about not downgrading, on pain of non-admin users not being able to login
+The "ban" button in the users page is working now, and the permission Site.Signin.Allow has been removed.  If you created a custom role which banned logins by excluding this permission, they will now be able to log in.
 
-### hotfix branch / proposed as 0.6.1
+If you attempt to downgrade to 0.6.*, Bonfire will at best restore Site.Signin.Allow to the Administrator role. No other role will be able to log in.  This was written with developers in mind, not downgrading a production system.  (But it would be interesting to hear any feedback).
+
+
+### hotfix branch - proposed as 0.6.1
 
 #### Regression fixes
 
