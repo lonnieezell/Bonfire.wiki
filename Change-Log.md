@@ -4,13 +4,14 @@
 
 - Updated CodeIgniter to version 2.1.2
 
-Bugs:
+Named bugs:
 - #598 - Fix wording of password help field for number required
 - #557 - When logging in, check the user isn't banned
 - #489 - users list: form buttons only worked for English users
 - #580 - Portugese language for activities module
-- #583 - Set display_name when entered in the self-service user registration form
+- #583 - Set display name when entered in the self-service user registration form
 
+Additional fixes:
 - Template::redirect() - fix escaping of url [XSS?]
 - builder generated index_front: escape values from user-editable data [XSS]
 - users auth library: fix has_permission() when called with a role parameter
