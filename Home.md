@@ -27,6 +27,10 @@ These guides are intended to make you immediately productive with Bonfire, and h
 [[Module Builder]]  
 [[System Events]]
 
+## Upgrading from earlier versions
+
+[[Change Log]]
+
 ## Contributing To Bonfire
 
 [[How to Contribute]]  
