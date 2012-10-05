@@ -12,6 +12,7 @@ Named bugs:
 - #583 - Set display name when entered in the self-service user registration form
 
 Additional fixes:
+- database backup - fix effect of yes/no dropdowns for languages other than English
 - Template::redirect() - should not require javascript support, unless the current request was by ajax
 - Template::render() - ajax responses - remove incorrect Content-Type and caching override headers
 - Template::redirect() - fix escaping of url [XSS?]
