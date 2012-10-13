@@ -228,7 +228,7 @@ We are keeping it simple just to make sure everything is in working order for no
 
 Save the files, then navigate to **http://yoursite.com/admin/content/blog** to view your new page. 
 
-To add a link to the <tt>blog</tt> in the Content dropdown menu, you first need to add the permissions to the administrator role. The quick guide below will help, but please make sure you have a good read through the [Roles and permissions](http://cibonfire.com/docs/guides/roles_and_permissions.html) documentation to cement your understanding.
+To add a link to the <tt>blog</tt> in the Content dropdown menu, you first need to add the permissions to the administrator role. The quick guide below will help, but please make sure you have a good read through the [Roles and permissions](https://github.com/ci-bonfire/Bonfire/wiki/Roles-and-Permissions) documentation to cement your understanding.
 
 1. Navigate to your admin area => Settings => Permissions.
 2. Click <tt>Create</tt> in the sub navigation bar.
