@@ -78,23 +78,23 @@ Bonfire can automatically set your modified on dates and times for you, in the f
 
 If <tt>$set_created == TRUE</tt>, Bonfire will set the <tt>created_on</tt> field value for you at the time of an <tt>insert()</tt> call.
 
-### 2.7 $created_field & $modified_field
+### 2.7 <tt>$created_field</tt> & <tt>$modified_field</tt>
 
-**created_field** and **modified_field** specify the name of the field that the time is inserted into. Defaults to *created_on* and *modified_on*.
-
-
-### 2.8 $log_user
-
-**log_user** provides a way to keep a small activity trail of actions related to each record.  When TRUE, it will populate a field in the record with the user id. This applies to the *insert*, *update* and *deleted* commands, and their related methods, like *update_by*.
-
-The name of the fields to store the user id in can be set by changing the **created_by_field**, **modified_by_field** and **deleted_by_field** values. They default to *created_by*, *modified_by* and *deleted_by*, respectively.
-
-### 2.9 $escape
-
-When FALSE, the *select()* method will not try to protect your field names with backticks. This is useful if you need a compound statement.
+<tt>created_field</tt> and <tt>modified_field</tt> specify the name of the field that the time is inserted into. Defaults to *created_on* and *modified_on*.
 
 
-### 2.10 $db_con
+### 2.8 <tt>$log_user</tt>
+
+<tt>log_user</tt> provides a way to keep a small activity trail of actions related to each record.  When TRUE, it will populate a field in the record with the user id. This applies to the <tt>insert</tt>, <tt>update</tt> and <tt>deleted</tt> commands, and their related methods, like <tt>update_by</tt>.
+
+The name of the fields to store the user id in can be set by changing the <tt>created_by_field</tt>, <tt>modified_by_field</tt> and <tt>deleted_by_field</tt> values. They default to <tt>created_by</tt>, <tt>modified_by</tt> and <tt>deleted_by</tt>, respectively.
+
+### 2.9 <tt>$escape</tt>
+
+When FALSE, the <tt>select()</tt> method will not try to protect your field names with backticks. This is useful if you need a compound statement.
+
+
+### 2.10 <tt>$db_con</tt>
 
 holds the database connection details for this model only. Can be either a string or an array as per the [CodeIgniter manual](http://codeigniter.com/user_guide/database/connecting.html). This is useful if you have a single model that needs to use a database connection different than the rest, like a logging class.
 
@@ -222,7 +222,7 @@ Returns an INT ID of the new record on success, or <tt>FALSE</tt> on failure.
 
 
 
-### 3.6 insert_batch()
+### 3.6 <tt>insert_batch()</tt>
 
 Allows for inserting more than one record at a time. Works just like CodeIgniter’s stock method, but handles setting the table name for you.
 
@@ -277,7 +277,7 @@ $this->user_model->update('is_father', 1, $user);
 ```
 
 
-### 3.9 update_batch()
+### 3.9 <tt>update_batch()</tt>
 
 Updates multiple records with a single method call.
 
@@ -318,9 +318,9 @@ Returns a boolean <tt>TRUE/FALSE</tt> on success/failure.
 
 
 
-###  3.11 delete_where()
+###  3.11 <tt>delete_where()</tt>
 
-Deletes one or more records that match certain requirements. If $soft_deletes == true, will set the deleted field to 1, otherwise will delete the record permenantly.
+Deletes one or more records that match certain requirements. If <code>$soft_deletes == true</code>, will set the <tt>deleted</tt> field to 1, otherwise will delete the record permenantly.
 
 The first parameter accepts an array of key/value pairs to form the ‘where’ portion of the query.
 
@@ -441,7 +441,7 @@ $this->user_model->limit(20, 0)
 ```
 
 
-### 4.4 join()
+### 4.4 <tt>join()</tt>
 
 Allows tables to be joined in a chainable format.
 
@@ -554,11 +554,11 @@ To observe an event and have your methods called you simply add the method name 
 protected function set_created_on($row)
 {
 	if (!array_key_exists($this->created_field, $row))
-		{
-			$row[$this->created_field] = $this->set_date();
-		}
+	{
+		$row[$this->created_field] = $this->set_date();
+	}
 
-		return $row;
+	return $row;
 }
 ```
 
