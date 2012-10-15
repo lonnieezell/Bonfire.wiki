@@ -21,7 +21,8 @@
 [[Changing Admin URL]]  
 [[Keyboard Shortcuts]]  
 [[Module Builder]]  
-[[System Events]]
+[[System Events]]  
+[[Performance Tips]]
 
 ## Contributing To Bonfire
 
