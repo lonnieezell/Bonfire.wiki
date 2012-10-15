@@ -67,7 +67,7 @@ Bonfire has two main sets of documentation: the Guides help you learn Bonfire, w
 
 You can help improve the guides by making them more coherent, adding missing information, correcting factual errors, fixing typos, bringing it up to date with the latest edge Bonfire. To get involved in the translation of Bonfire guides, please see [Translating Bonfire Guides]().
 
-If you’re confident about your changes, you can push them yourself directly via [bf-docs]. bf-docs is a branch with an **open commit policy** and public write access. Commits to bf-docs are still reviewed, but that happens after they are pushed. bf-docs is merged with master regularly, so you are effectively editing the Bonfire documentation.
+Changes are made directly within this wiki so please double-check all edits for correctness and good English. If you are a non-native English speaker, feel free to post on the [forums](http://forums.cibonfire.com) or post an issue here on GitHub asking someone to look over your English for the portion you edited.
 
 If you are unsure of the documentation changes, you can create an issue in the Bonfire [issues tracker](https://github.com/ci-bonfire/Bonfire/issues?sort=created&direction=desc&state=open) on GitHub.
 
