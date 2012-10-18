@@ -142,6 +142,23 @@ Template::parse_views(TRUE);
 
 Once this command has been called, all views from this point on would use the parser. 
 
+<a name="variables-view"></a>
+### 2.6 Accessing variables in view
+
+To pass data from controller to view using <tt>set()</tt> method of Template Library. 
+```html+php
+ $data['key'] = value;
+ Template::set($data);
+ Template::render();
+```
+<tt>set()</tt> method should also be used when you want to pass some variable to all the views e.g. after authentication you want to set current_user in base controller which should be accessible to all the views. Do not use CI's <tt>$this->load->vars()</tt> method. Rather use...
+
+```html+php
+//In Base controller
+Template::set('current_user', $this->current_user')
+//In views
+Template::get('current_user')
+```
 <a name="themes"></a>
 ## 3 Themes
 
