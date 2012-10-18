@@ -158,6 +158,8 @@ To pass data from controller to view using <tt>set()</tt> method of Template Lib
 Template::set('current_user', $this->current_user')
 //In views
 Template::get('current_user')
+//or use the reference the variable by name like: 
+echo $current_user;
 ```
 <a name="themes"></a>
 ## 3 Themes
