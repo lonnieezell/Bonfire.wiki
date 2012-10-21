@@ -3,6 +3,8 @@
 ### develop branch - 0.7-dev
 
 - Updated CodeIgniter to version 2.1.2
+- Updated Bootstrap to version 2.1.1
+- Updated jwerty to version 0.3.1 (seems to fix issue where creating a shortcut for '&' kills keyboard input on all admin pages)
 
 Named bugs:
 - #598 - Fix wording of password help field for number required
