@@ -17,10 +17,6 @@ development work on it.
 
 These are some things that don't belong in the issue tracker:
 
-+ **Please avoid personal support requests.** I'm just one person and I cannot
-provide personal support for implementation issues. The best place for help is
-generally going to be StackOverflow, Twitter, IRC, etc.
-
 + **Please avoid derailing issues.** Keep the discussion on topic and respect the
 opinions of others.
 
@@ -129,5 +125,3 @@ project:
 9. [Open a Pull Request](http://help.github.com/send-pull-requests/) with a
    clear title and description. Please mention which browsers you tested in.
 
-If you have any other questions about contributing, please feel free to contact
-me.
