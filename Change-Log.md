@@ -40,6 +40,7 @@ The comment recommending `IS_AJAX` as a security check has been removed.  `IS_AJ
 
 - Permissions Matrix silently didn't work - issue #596
 - Redirect after login - was redirecting to '/', regardless of the previous page or per-role redirect settings
+- Site settings failed to save sometimes, under PHP 5.4 - issue #618
 
 #### Upgrade Notes:
 
