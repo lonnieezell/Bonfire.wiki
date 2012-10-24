@@ -34,7 +34,9 @@ If you attempt to downgrade to 0.6.*, Bonfire will at best restore Site.Signin.A
 
 The comment recommending `IS_AJAX` as a security check has been removed.  `IS_AJAX` is not effective as a security check.  It may have happened to prevent CSRF on AJAX methods, but Bonfire now supports CodeIgniter CSRF protection (see upgrade notes for 0.6.1).  For other purposes, you may prefer to avoid the Bonfire-specific constant in favour of the standard CodeIgniter method `$this->input->is_ajax_request()`.
 
-### hotfix branch - proposed as 0.6.1
+## Released versions
+
+### 0.6.1
 
 #### Regression fixes
 
@@ -65,8 +67,6 @@ In the AJAX request, an extra data field:
     // or
     $(elt).load(url,
                    { ... 'ci_csrf_token' : ci_csrf_token() } );
-
-## Released versions
 
 ### Version 0.6
 
