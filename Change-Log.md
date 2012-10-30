@@ -12,19 +12,24 @@ Named bugs:
 - #489 - users list: form buttons only worked for English users
 - #580 - Portugese language for activities module
 - #583 - Set display name when entered in the self-service user registration form
+- #613 - module builder: SQL error while creating field type 'enum' and 'a', 'b', 'c' as values
+- #631 - redirection to the install folder fails (certain browser?)
+- #617 - combine js doesn't work (when enabled in config)
 
 Additional fixes:
 - database backup - fix effect of yes/no dropdowns for languages other than English
+- database backup: .gzip doesn't work very well; use .gz instead
+- Template::redirect() - fix escaping of url [XSS?]
 - Template::redirect() - should not require javascript support, unless the current request was by ajax
 - Template::render() - ajax responses - remove incorrect Content-Type and caching override headers
-- Template::redirect() - fix escaping of url [XSS?]
 - builder generated index_front: escape values from user-editable data [XSS]
 - users auth library: fix has_permission() when called with a role parameter
 - users module: deactivate() shouldn't send "user activated" email
 - users module: deactivate() should not show an error when it succeeds
-- default theme: don't show "Sign up" link if auth.allow_register==FALSE
 - users login: don't show error when auth.allow_register==FALSE
 - users forgotten password: fix "Cannot find that email in our records" message
+- default theme: don't show "Sign up" link if auth.allow_register==FALSE
+- fix "remember me" in modal_login
 
 #### Upgrade notes
 
