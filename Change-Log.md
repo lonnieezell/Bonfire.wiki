@@ -2,7 +2,7 @@
 
 ### develop branch - 0.7-dev
 
-- Updated CodeIgniter to version 2.1.2
+- Updated CodeIgniter to version 2.1.3
 - Updated Bootstrap to version 2.1.1
 - Updated jwerty to version 0.3.1 (seems to fix issue where creating a shortcut for '&' kills keyboard input on all admin pages)
 
