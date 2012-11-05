@@ -417,7 +417,7 @@ Edit your index.php view file to reflect the following:
 
 This creates a table that will list each blog post, if any exist. If they don't then a notice will be displayed. 
 
-Most of this should be self-explanatory, but there is one new function nestled in there, <tt>e()</tt>. This method is a convenience method that you should consider using wherever you are displaying user-entered data. It simply echos out the string, using the <tt>htmlentities()</tt> function to help protect against XSS and CSRF attacks.
+Most of this should be self-explanatory, but there is one new function nestled in there, <tt>e()</tt>. This method is a convenience method that you should consider using wherever you are displaying user-entered data. It simply echos out the string, using the <tt>htmlspecialchars()</tt> function to help protect against XSS attacks.
 
 ### 5.7 Module Sub-Menus
 
