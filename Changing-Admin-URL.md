@@ -2,7 +2,7 @@
 
 The <tt>SITE_AREA</tt> is the location of your admin interface within your website. By default, all of Bonfire’s Contexts are available by visiting <tt>http://example.com/admin/</tt>.  In this case the Site Area is admin.  It is the URL that all of your contexts are made available under.
 
-Since the original intent of Bonfire was to create an admin area for your web applications, the admin site area made perfect sense.  As other developers started using Bonfire, though, new ways of structuring apps became apparent.  Site Areas were implemented to make these new types of app organization make more sense.
+Since the original intent of Bonfire was to create an admin area for your web applications, the admin site area made perfect sense.  As other developers started using Bonfire, though, new ways of structuring apps became apparent.  SITE_AREA was added to make these new types of app organization make more sense.
 
 <a name="changing"></a>
 ### 1.1 Changing the Site Area
