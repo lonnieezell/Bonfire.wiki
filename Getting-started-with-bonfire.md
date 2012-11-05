@@ -75,7 +75,7 @@ install/		| Holds Bonfire's installer.
 license.txt		| CodeIgniter's License File.
 README.markdown	| The Readme file for GitHub with basic project information.
 tests/			| Holds all of your unit testing files, plus a SimpleTest install.
-unit_test.php	| The main UI to your testing. (Must **not** be present on public servers).
+unit_test.php	| The main UI to your testing. (**Must not be present on public servers**).
 
 
 #### Configuration File
