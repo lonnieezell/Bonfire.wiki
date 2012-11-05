@@ -529,7 +529,7 @@ private function save_post($type='insert', $id=null)
 {
 	$this->form_validation->set_rules('title', 'Title', 'required|trim');
 	$this->form_validation->set_rules('slug', 'Slug', 'trim');
-	$this->form_validation->set_rules('body', 'Body', 'required|trim|strip_tags|xss_clean');
+	$this->form_validation->set_rules('body', 'Body', 'required|trim|strip_tags');
 	
 	if ($this->form_validation->run() === false)
 	{
