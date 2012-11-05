@@ -503,7 +503,7 @@ Now we need create the form itself. We're using a file called <tt>post_form</tt>
 		<label for="body">Content</label>
 		<div class="controls">
 			<?php if (form_error('body')) echo '<span class="help-inline">'. form_error('body') .'</span>'; ?>
-			<textarea name="body" class="input-xxlarge" rows="15"><?php echo set_value('body'isset($post) ? $post->body : '') ?></textarea>
+			<textarea name="body" class="input-xxlarge" rows="15"><?php echo set_value('body', isset($post) ? $post->body : '') ?></textarea>
 		</div>
 	</div>
 	
@@ -527,8 +527,8 @@ Now, let's actually make it functional. In your content controller, add the foll
 ```php
 private function save_post($type='insert', $id=null) 
 {
-	$this->form_validation->set_rules('title', 'Title', 'required|trim|strip_tags|xss_clean');
-	$this->form_validation->set_rules('slug', 'Slug', 'trim|strip_tags|xss_clean');
+	$this->form_validation->set_rules('title', 'Title', 'required|trim');
+	$this->form_validation->set_rules('slug', 'Slug', 'trim');
 	$this->form_validation->set_rules('body', 'Body', 'required|trim|strip_tags|xss_clean');
 	
 	if ($this->form_validation->run() === false)
