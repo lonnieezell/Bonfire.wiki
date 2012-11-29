@@ -17,14 +17,31 @@ To get started with a new model, you can use the following skeleton file:
 
 ```html+php
 	class X_model extends BF_Model {
-
-		protected $table			= 'table_name';
-		protected $key			= 'id';
+	
+		protected $table	= 'table_name';
+		protected $key		= 'id';
 		protected $soft_deletes	= false;
 		protected $date_format	= 'datetime';
+		protected $log_user		= FALSE;
+		
 		protected $set_created	= true;
-		protected $set_modified	= false;
-
+		protected $created_field	= 'created_on';
+		protected $created_by_field = 'created_by';
+		
+		protected $set_modified		= false;
+		protected $modified_field	= 'modified_on';
+		protected $modified_by_field = 'modified_by';
+		
+          // Observers
+		protected $before_insert	= array();
+		protected $after_insert		= array();
+		protected $before_update	= array();
+		protected $after_update		= array();
+		protected $before_find		= array();
+		protected $after_find		= array();
+		protected $before_delete	= array();
+		protected $after_delete		= array();
+	
 	}
 ```
 
