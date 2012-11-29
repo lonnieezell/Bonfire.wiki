@@ -5,7 +5,8 @@ These guides are intended to make you immediately productive with Bonfire, and h
 ## Start Here
 
 [[Getting Started With Bonfire|07_Getting-Started-With-Bonfire]]  
-[[Installing Bonfire|07_Installing-Bonfire]]
+[[Installing Bonfire|07_Installing-Bonfire]]  
+[[Site Structure|07_Site-Structure]]  
 
 ## Basic Concepts
 
