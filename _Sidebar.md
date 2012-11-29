@@ -1,7 +1,8 @@
 ## Start Here
 
 [[Getting Started With Bonfire]]  
-[[Installing Bonfire]]
+[[Installing Bonfire]]  
+[[Change-Log]]  
 
 ## Basic Concepts
 
