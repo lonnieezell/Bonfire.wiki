@@ -6,7 +6,6 @@ These guides are intended to make you immediately productive with Bonfire, and h
 
 [[Getting Started With Bonfire]]  
 [[Installing Bonfire]]  
-[[Change Log]]  
 
 ## Basic Concepts
 
