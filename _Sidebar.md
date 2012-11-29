@@ -2,7 +2,7 @@
 
 [[Getting Started With Bonfire]]  
 [[Installing Bonfire]]  
-[[Change-Log]]  
+[[Change Log]]  
 
 ## Basic Concepts
 
