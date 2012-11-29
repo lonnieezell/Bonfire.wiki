@@ -37,3 +37,4 @@ These guides are intended to make you immediately productive with Bonfire, and h
 [[How to Contribute]]  
 [[API Documentation Guidelines]]  
 [[Bonfire Guides Guidelines]]  
+[[Bonfire-Bug-Report-Guide]]  
