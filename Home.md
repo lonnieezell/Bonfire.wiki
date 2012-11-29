@@ -5,7 +5,8 @@ These guides are intended to make you immediately productive with Bonfire, and h
 ## Start Here
 
 [[Getting Started With Bonfire]]  
-[[Installing Bonfire]]
+[[Installing Bonfire]]  
+[[Change Log]]  
 
 ## Basic Concepts
 
@@ -37,4 +38,4 @@ These guides are intended to make you immediately productive with Bonfire, and h
 [[How to Contribute]]  
 [[API Documentation Guidelines]]  
 [[Bonfire Guides Guidelines]]  
-[[Bonfire-Bug-Report-Guide]]  
+[[Bonfire Bug Report Guide]]  
