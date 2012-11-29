@@ -28,4 +28,5 @@
 
 [[How to Contribute]]  
 [[API Documentation Guidelines]]  
-[[Bonfire Guides Guidelines]]
+[[Bonfire Guides Guidelines]]  
+[[Bonfire-Bug-Report-Guide]]  
