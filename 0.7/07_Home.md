@@ -9,7 +9,7 @@ These guides are intended to make you immediately productive with Bonfire, and h
 
 ## Basic Concepts
 
-[[Bonfire Models]]  
+[[Bonfire Models|07_Bonfire-Models]]  
 [[Bonfire Migrations]]  
 [[Bonfire Controllers]]  
 [[Contexts]]  
