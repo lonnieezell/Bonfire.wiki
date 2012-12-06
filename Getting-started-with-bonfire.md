@@ -84,6 +84,29 @@ If you do not have mod_rewrite installed on your server, change the Index File t
 
 	$config['index_page'] = 'index.php';
 
+#### .htaccess
+
+If you installed bonfire to a subdirectory and are using mod_rewrite you will need to edit two .htaccess files and set the value of RewriteBase to match your subdirectory. 
+
+For example if you installed bonfire to <webroot>/bonfire/ you will need to carry out the following:
+
+Edit /bonfire/.htaccess and change the line
+```apache 
+RewriteBase / 
+```
+to become 
+```apache
+RewriteBase /bonfire/
+```
+Edit /bonfire/install/.htaccess and after the following line:
+```apache
+RewriteEngine on
+```
+Add the following:
+```apache
+RewriteBase /bonfire/install/
+```
+
 #### Install Script
 
 To start the installation, navigate to **http://yoursite.com/install**. At this point, navigating to any page on the site will redirect you to the install script.
