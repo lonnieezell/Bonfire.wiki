@@ -14,7 +14,7 @@ Role-Specific	| A single role might have access to a set of tools that no one el
 <a name="controllers"></a>
 ## 2 Context Controllers
 
-Contexts map directly to controllers of the same name in your module. If you are creating a controller to handle your Settings Context for your module, the controller should be named <tt>content.php</tt> and the class should be named <tt>Content</tt>. 
+Contexts map directly to controllers of the same name in your module. If you are creating a controller to handle your Content Context for your module, the controller should be named <tt>content.php</tt> and the class should be named <tt>Content</tt>. 
 
 ```html+php
 class Content extends Admin_Controller {
