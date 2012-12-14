@@ -10,6 +10,10 @@ The password hash changes from SHA1 (salted, but not iterated) to [phpass](http:
 - Updated Bootstrap to version 2.1.1
 - Updated jwerty to version 0.3.1 (seems to fix issue where creating a shortcut for '&' kills keyboard input on all admin pages)
 
+New Features:
+- [New Folder Structure](https://github.com/ci-bonfire/Bonfire/wiki/07_Site-Structure)
+- [MY_Model](https://github.com/ci-bonfire/Bonfire/wiki/07_Bonfire-Models) now supports Observer methods that allow your model to more easily hook into the default operations without having to rewrite the code. 
+
 Named bugs:
 - #598 - Fix wording of password help field for number required
 - #557 - When logging in, check the user isn't banned
