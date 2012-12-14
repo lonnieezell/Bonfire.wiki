@@ -2,7 +2,7 @@
 
 ### develop branch - 0.7-dev
 
-The password hash changes from MD5 (salted, but not iterated) to [phpass](http://www.openwall.com/phpass/).
+The password hash changes from SHA1 (salted, but not iterated) to [phpass](http://www.openwall.com/phpass/).
 
 (TBD: upgrade instructions for passwords.  TBD: say what the new algo is.  At the moment it is bcrypt only; this implies an requirements increase to PHP 5.3, or PHP with "the Suhosin patch".  TBD: also the installer enforces PHP 5.2 or higher.)
 
