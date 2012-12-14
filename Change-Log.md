@@ -23,6 +23,11 @@ Named bugs:
 - #613 - module builder: SQL error while creating field type 'enum' and 'a', 'b', 'c' as values
 - #631 - redirection to the install folder fails (certain browser?)
 - #617 - combine js doesn't work (when enabled in config)
+- #674 - user meta should fallback to current-user if no meta provided
+- #672 - user meta is considered "empty" if the value is "0"
+- #678 - save_meta_for returns void
+- #683 - Create Module from existing DB Table doesn't generate correct form field IDs
+- #680 - Uses default Gravatar images for developing locally
 
 Additional fixes:
 - database backup - fix effect of yes/no dropdowns for languages other than English
