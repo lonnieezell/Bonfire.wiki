@@ -2,17 +2,14 @@
 
 ### develop branch - 0.7-dev
 
-The password hash changes from SHA1 (salted, but not iterated) to [phpass](http://www.openwall.com/phpass/).
-
-(TBD: upgrade instructions for passwords.  TBD: say what the new algo is.  At the moment it is bcrypt only; this implies an requirements increase to PHP 5.3, or PHP with "the Suhosin patch".  TBD: also the installer enforces PHP 5.2 or higher.)
-
 - Updated CodeIgniter to version 2.1.3
 - Updated Bootstrap to version 2.1.1
 - Updated jwerty to version 0.3.1 (seems to fix issue where creating a shortcut for '&' kills keyboard input on all admin pages)
 
 New Features:
 - [New Folder Structure](https://github.com/ci-bonfire/Bonfire/wiki/07_Site-Structure)
-- [MY_Model](https://github.com/ci-bonfire/Bonfire/wiki/07_Bonfire-Models) now supports Observer methods that allow your model to more easily hook into the default operations without having to rewrite the code. 
+- [MY_Model](https://github.com/ci-bonfire/Bonfire/wiki/07_Bonfire-Models) now supports Observer methods that allow your model to more easily hook into the default operations without having to rewrite the code.
+- The password hash changes from SHA1 (salted, but not iterated) to [phpass](http://www.openwall.com/phpass/) libraries. When on PHP 5.3 or with the Suhosin patch installed, Blowfish encryption is used. If bcrypt is not available, will fallback to extended DES-based hashes, or even to phpass' provided (but slower) hash method, if necessary.
 
 Named bugs:
 - #598 - Fix wording of password help field for number required
@@ -45,6 +42,8 @@ Additional fixes:
 - fix "remember me" in modal_login
 
 #### Upgrade notes
+
+Migrations should be set to auto-run in the application config file so that the new password hash is enforced before you try to login the first time after updating. The migrations force all users to create new passwords so that the newer encryption methods are used.
 
 The "ban" button in the users page is working now, and the permission Site.Signin.Allow has been removed.  If you created a custom role which banned logins by excluding this permission, they will now be able to log in.
 
