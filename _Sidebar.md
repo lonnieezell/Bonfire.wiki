@@ -20,6 +20,7 @@
 ## Farther Down the Rabbit Hole...
 
 [[Changing Admin URL]]  
+[[Global Helpers]]  
 [[Keyboard Shortcuts]]  
 [[Module Builder]]  
 [[System Events]]  

@@ -23,6 +23,7 @@ These guides are intended to make you immediately productive with Bonfire, and h
 ## Farther Down the Rabbit Hole...
 
 [[Changing Admin URL]]  
+[[Global Helpers]]  
 [[Keyboard Shortcuts]]  
 [[Module Builder]]  
 [[System Events]]  
