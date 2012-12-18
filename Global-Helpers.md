@@ -1,6 +1,6 @@
 Bonfire provides a number of resources that are loaded globally and are intended to make life a little easier for you. Most of these are loaded from the *application/helpers/application_helper.php* file.
 
-## <tt>$current_user</tt>
+### <tt>$current_user</tt>
 
 If a user is logged in, you can access the current user's detail within any of your controllers that extend Bonfire's provided controllers, like Front_Controller, Admin_Controller, etc. This is accessed by <tt>$this->current_user</tt>.
 
