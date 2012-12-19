@@ -25,6 +25,7 @@ Named bugs:
 - #678 - save_meta_for returns void
 - #683 - Create Module from existing DB Table doesn't generate correct form field IDs
 - #680 - Uses default Gravatar images for developing locally
+- #664 - Translate editor: saving sysinfo_lang.php causes CodeIgniter error
 
 Additional fixes:
 - database backup - fix effect of yes/no dropdowns for languages other than English
