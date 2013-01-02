@@ -26,6 +26,7 @@ Named bugs:
 - #683 - Create Module from existing DB Table doesn't generate correct form field IDs
 - #680 - Uses default Gravatar images for developing locally
 - #664 - Translate editor: saving sysinfo_lang.php causes CodeIgniter error
+- #708 - UI module causes error when admin profiler is disabled
 
 Additional fixes:
 - database backup - fix effect of yes/no dropdowns for languages other than English
