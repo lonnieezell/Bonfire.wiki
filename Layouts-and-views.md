@@ -311,7 +311,7 @@ To set a different view to use in that block, you would use the <tt>Template::se
 
 ```html+php
 Template::set_block('sidebar', 'blog_sidebar');
-``` 
+```
 
 
 <a name="helpers"></a>
