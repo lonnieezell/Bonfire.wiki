@@ -97,5 +97,4 @@ If you're having problems with the correct page appearing after hitting **Test D
 If you're having problems with the correct page appearing after hitting **Test Database** on the first screen, try the following under LAMP:
 
 - Make sure .htaccess is set `RewriteBase /subfolder/names/`
-- Make sure Allow Override is set to All in the httd.conf file `etc/apache2` use the format in the 000-default file. `etc/apache2/sites-enabled/000-default`
 - Make sure the module is installed ` sudo a2enmod rewrite`
