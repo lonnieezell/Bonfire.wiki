@@ -92,3 +92,10 @@ If you're having problems with the correct page appearing after hitting **Test D
 - Go to WAMP and select <tt>Apache->Apache Modules->Rewrite Module</tt> and enable it.
 - Edit your <tt>httpd.conf</tt> file and uncomment the line: LoadModule rewrite_module modules/mod_rewrite.so
 - Restart Apache
+
+### 2.4 LAMP and mod_rewrite
+If you're having problems with the correct page appearing after hitting **Test Database** on the first screen, try the following under LAMP:
+
+- Make sure .htaccess is set `RewriteBase /subfolder/names/`
+- Make sure Allow Override is set to All.
+- make sure the module is installed ` sudo a2enmod rewrite`
