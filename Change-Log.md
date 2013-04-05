@@ -4,7 +4,7 @@
 
 - Updated CodeIgniter to version 2.1.3
 - Updated Bootstrap to version 2.1.1
-- Updated sections of .htaccess borrowed from html5boilerplate, so we can support the new Apache 2.4.
+- Updated .htaccess sections taken from html5boilerplate, to support the new Apache 2.4.
 - Updated jwerty to version 0.3.1 (seems to fix issue where creating a shortcut for '&' kills keyboard input on all admin pages)
 
 New Features:
