@@ -9,28 +9,28 @@
 
 New Features:
 - [New Folder Structure](https://github.com/ci-bonfire/Bonfire/wiki/07_Site-Structure)
-- [MY_Model](https://github.com/ci-bonfire/Bonfire/wiki/07_Bonfire-Models) now supports Observer methods that allow your model to more easily hook into the default operations without having to rewrite the code.
 - The password hash changes from SHA1 (salted, but not iterated) to [phpass](http://www.openwall.com/phpass/) libraries. When on PHP 5.3 or with the Suhosin patch installed, Blowfish encryption is used. If bcrypt is not available, will fallback to extended DES-based hashes, or even to phpass' provided (but slower) hash method, if necessary.
+- [MY_Model](https://github.com/ci-bonfire/Bonfire/wiki/07_Bonfire-Models) now supports Observer methods that allow your model to more easily hook into the default operations without having to rewrite the code.
 
-Named bugs:
-- #598 - Fix wording of password help field for number required
+Closes named issues:
+- #598 - Fix password help message for number required
 - #557 - When logging in, check the user isn't banned
-- #489 - users list: form buttons only worked for English users
-- #580 - Portugese language for activities module
+- #489 - users index: form buttons only worked for English users
+- #580 - Add Portugese language for activities module
 - #583 - Set display name when entered in the self-service user registration form
 - #613 - module builder: SQL error while creating field type 'enum' and 'a', 'b', 'c' as values
-- #631 - redirection to the install folder fails (certain browser?)
+- #631 - redirection to install folder fails (certain browser?)
 - #617 - combine js doesn't work (when enabled in config)
-- #674 - user meta should fallback to current-user if no meta provided
+- #674 - user meta should fallback to current-user if no user provided
 - #672 - user meta is considered "empty" if the value is "0"
-- #678 - save_meta_for returns void
+- #678 - save_meta_for returns void, but it should indicate success/failure
 - #683 - Create Module from existing DB Table doesn't generate correct form field IDs
 - #680 - Gravatar default images don't work for non-public sites
 - #664 - Translate editor: saving sysinfo_lang.php causes CodeIgniter error
 - #708 - UI module causes error when admin profiler is disabled
 - #720 - builder: don't insist on providing a "length" for INT fields
-- #727 - Users core module. Filter wont go along with pagination
-- #749 - Don't silently ignore password_min_length < 8 (issue #749) 
+- #727 - users index page: Filter wont go along with pagination
+- #749 - Don't silently ignore values of password_min_length less than 8 (issue #749) 
 - #750 - AUTO_INCREMENT portability, fixes install errors seen on Percona Server
 - #751 - Fix SITE_AREA/ homepage, if you have changed SITE_AREA
 - #759 - username validation is bypassed when !auth.use_usernames
