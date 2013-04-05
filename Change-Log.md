@@ -4,6 +4,7 @@
 
 - Updated CodeIgniter to version 2.1.3
 - Updated Bootstrap to version 2.1.1
+- Updated sections of .htaccess borrowed from html5boilerplate, so we can support the new Apache 2.4.
 - Updated jwerty to version 0.3.1 (seems to fix issue where creating a shortcut for '&' kills keyboard input on all admin pages)
 
 New Features:
@@ -24,9 +25,16 @@ Named bugs:
 - #672 - user meta is considered "empty" if the value is "0"
 - #678 - save_meta_for returns void
 - #683 - Create Module from existing DB Table doesn't generate correct form field IDs
-- #680 - Uses default Gravatar images for developing locally
+- #680 - Gravatar default images don't work for non-public sites
 - #664 - Translate editor: saving sysinfo_lang.php causes CodeIgniter error
 - #708 - UI module causes error when admin profiler is disabled
+- #720 - builder: don't insist on providing a "length" for INT fields
+- #727 - Users core module. Filter wont go along with pagination
+- #749 - Don't silently ignore password_min_length < 8 (issue #749) 
+- #750 - AUTO_INCREMENT portability, fixes install errors seen on Percona Server
+- #751 - Fix SITE_AREA/ homepage, if you have changed SITE_AREA
+- #759 - username validation is bypassed when !auth.use_usernames
+- #767 - Don't allow deleting the default role, it causes problems
 
 Additional fixes:
 - database backup - fix effect of yes/no dropdowns for languages other than English
@@ -42,6 +50,8 @@ Additional fixes:
 - users forgotten password: fix "Cannot find that email in our records" message
 - default theme: don't show "Sign up" link if auth.allow_register==FALSE
 - fix "remember me" in modal_login
+- ctrl+s should not perform dangerous actions like deleting tables, because the user might have intended to invoke a harmless browser shortcut
+- tentatively standardized on `isset($_POST['save'])` when testing submit buttons.  It's not too ugly, especially when you understand the pitfalls of the alternatives.
 
 #### Upgrade notes
 
