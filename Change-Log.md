@@ -35,6 +35,7 @@ Closes named issues:
 - #751 - Fix SITE_AREA/ homepage, if you have changed SITE_AREA
 - #759 - username validation is bypassed when !auth.use_usernames
 - #767 - Don't allow deleting the default role, it causes problems
+- #785 - email activation can fail with "The URI you submitted has disallowed characters"
 
 Additional fixes:
 - database backup - fix effect of yes/no dropdowns for languages other than English
