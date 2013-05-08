@@ -18,17 +18,17 @@ To get started with a new model, you can use the following skeleton file:
 ```html+php
     class X_model extends BF_Model {
     
-        protected $table    = 'table_name';
+        protected $table    = '';
         protected $key      = 'id';
-        protected $soft_deletes = false;
+        protected $soft_deletes = FALSE;
         protected $date_format  = 'datetime';
         protected $log_user     = FALSE;
         
-        protected $set_created  = true;
+        protected $set_created  = TRUE;
         protected $created_field    = 'created_on';
         protected $created_by_field = 'created_by';
         
-        protected $set_modified     = false;
+        protected $set_modified     = FALSE;
         protected $modified_field   = 'modified_on';
         protected $modified_by_field = 'modified_by';
         
@@ -42,10 +42,12 @@ To get started with a new model, you can use the following skeleton file:
         protected $before_delete    = array();
         protected $after_delete     = array();
     
+        protected $return_type      = 'object';
+        protected $protected_attributes = array();
     }
 ```
 
-This is the bare minimum needed to take advantage of BF_Model's built-in functions.  Model_name is the name of your class and follows the same rules as [CodeIgniter models](http://codeigniter.com/user_guide/general/models.html).
+This is the bare minimum needed to take advantage of BF_Model's built-in functions. All variables shown here are set to their default, so you don't need to show them if you are using the default values.  Model_name is the name of your class and follows the same rules as [CodeIgniter models](http://codeigniter.com/user_guide/general/models.html).
 
 BF_Model supports quite a few ways to customize how your class works with the database.
 
@@ -113,42 +115,56 @@ When FALSE, the <tt>select()</tt> method will not try to protect your field name
 
 ### <tt>$db_con</tt>
 
-holds the database connection details for this model only. Can be either a string or an array as per the [CodeIgniter manual](http://codeigniter.com/user_guide/database/connecting.html). This is useful if you have a single model that needs to use a database connection different than the rest, like a logging class.
+Holds the database connection details for this model only. Can be either a string or an array as per the [CodeIgniter manual](http://codeigniter.com/user_guide/database/connecting.html). This is useful if you have a single model that needs to use a database connection different than the rest, like a logging class.
 
+### <tt>$return_type</tt>
+
+Specifies whether the model returns records as an object or an array. The only valid values here are <tt>object</tt> or <tt>array</tt>. 
+
+The format can be overridden on a per-call basis using the <tt>as_array</tt> and <tt>as_object</tt> methods.
+
+    $user = $this->user_model->as_array()->find($id);
+
+### <tt>$protected_attributes</tt>
+
+This is simply a list of keys that will always be removed from the data arrays passed to the insert, update, and similar methods. This is convenient if you like to throw your $_POST arrays directly at the model, but don't want the 'submit' inputs being saved, or for always removing the 'id' if it's passed in.
+
+    protected $protected_attributes = array( 'submit', 'id' );
+
+=
 
 ## Provided Methods
 
 By using the skeleton file, you get a number of methods ready to use on your model. All of these methods can be overriden in your own model if you need to customize them by joining other tables, processing the results before handing off to the controller, etc.
 
-```html+php
-$user = $this->user_model->select(‘id, username, email’)
-                                            ->where(‘deleted’, 1)
-                                            ->limit(10,0)
-                                            ->find_all();
-```
+
+    $user = $this->user_model->select(‘id, username, email’)
+                             ->where(‘deleted’, 1)
+                             ->limit(10,0)
+                             ->find_all();
+
 
 If you need to do additional processing, join tables, etc than you can do that in your model using CodeIgniter’s built-in ActiveRecord commands.
 
-```html+php
-class User_model extends BF_Model {
-    public function find_all()
-    {
-        $this->db->join(...);
-        return parent::find_all();
+
+    class User_model extends BF_Model {
+        public function find_all()
+        {
+            $this->db->join(...);
+            return parent::find_all();
+        }
     }
-}
-```
 
 
 ### <tt>find()</tt>
 
 The <tt>find()</tt> method is used to locate a single record based on it's <tt>id</tt>.
 
-```html+php
-$user = $this->user_model->find($id);
 
-echo $user->username;
-```
+    $user = $this->user_model->find($id);
+    
+    echo $user->username;
+
 
 Returns an object with the results if found, or <tt>FALSE</tt> if not found.
 
@@ -157,47 +173,46 @@ Returns an object with the results if found, or <tt>FALSE</tt> if not found.
 
 A convenience method that combines the <tt>where()</tt> and <tt>find()</tt> methods. Expects to return a single result, so you should search on a field that will have unique values.
 
-```html+php
-$this->user_model->find_by('email', 'darth@theempire.com');
-```
+
+    $this->user_model->find_by('email', 'darth@theempire.com');
+
 
 This method can also be called with only a single associative array as the first parameter. This allows you set multiple criteria to search by.
 
-```html+php
-$user = $this->user_model->find( array('email'=>'darth@theempire.com', 'deleted'=>0) );
 
-# SQL: SELECT * FROM `bf_users` WHERE email='darth@theempire.com' AND deleted='0'
-```
+    $user = $this->user_model->find( array('email'=>'darth@theempire.com', 'deleted'=>0) );
+
+    # SQL: SELECT * FROM `bf_users` WHERE email='darth@theempire.com' AND deleted='0'
+
 
 This defaults to combining all criteria as "AND" but can be modified by passing the the type into the third parameter:
 
-```html+php
-$user = $this->user_model->find( array('email'=>'darth@theempire.com', 'deleted'=>0), null, 'OR' );
 
-# SQL: SELECT * FROM `bf_users` WHERE email='darth@theempire.com' OR deleted='0'
-```
+    $user = $this->user_model->find( array('email'=>'darth@theempire.com', 'deleted'=>0), null, 'OR' );
+
+    # SQL: SELECT * FROM `bf_users` WHERE email='darth@theempire.com' OR deleted='0'
+
 
 
 ### <tt>find_all()</tt>
 
 Locates all records in the table.
 
-```html+php
-$this->user_model->find_all();
-```
+    $this->user_model->find_all();
 
-If you need to modify the search criteria you can use any of the <a href="#chainable_methods">chainable methods</a>.
 
-```html+php
-$users = $this->user_model->where('deleted', 1)
-                          ->limit(25)
-                          ->find_all();
+If you need to modify the search criteria you can use any of the chainable methods.
 
-foreach ($users as $user)
-{
-    echo $user->username;
-}
-```
+
+    $users = $this->user_model->where('deleted', 1)
+                              ->limit(25)
+                              ->find_all();
+
+    foreach ($users as $user)
+    {
+        echo $user->username;
+    }
+
 
 Returns an array of objects where each object holds the results of a single record.
 
@@ -206,17 +221,16 @@ Returns an array of objects where each object holds the results of a single reco
 
 Locates all records matching certain criteria. This is a convenience method for using a <tt>where()</tt> and a <tt>find_all()</tt> in one command.
 
-```html+php
-$this->user_model->find_all_by('deleted', 1);
-```
+    $this->user_model->find_all_by('deleted', 1);
+
 
 Any of the standard options available to a CodeIgniter <tt>where()</tt> method may be used here.
 
-```html+php
-$this->user_model->find_all_by('deleted', 1);
-$this->user_model->find_all_by('deleted !=', 0);
-$this->user_model->find_all_by( array('email'=>'darth@theempire.com', 'deleted'=>0) );
-```
+
+    $this->user_model->find_all_by('deleted', 1);
+    $this->user_model->find_all_by('deleted !=', 0);
+    $this->user_model->find_all_by( array('email'=>'darth@theempire.com', 'deleted'=>0) );
+
 
 Returns an array of objects where each object holds the results of a single record.
 
@@ -225,15 +239,15 @@ Returns an array of objects where each object holds the results of a single reco
 
 Creates a new record. Will set the <tt>created_on</tt> field if the model is setup to allow that. The first parameter should be an associative array of field/values to insert.
 
-```html+php
-$user = array(
-    'email'     => 'dart@theempire.com',
-    'username'  => 'darth.vader'
-);
-$this->user_model->insert($user);
 
-# SQL: INSERT INTO `bf_users` (email, username, created_on) VALUES ('darth@theempire.com', 'darth.vader', 1321645674);
-```
+    $user = array(
+        'email'     => 'dart@theempire.com',
+        'username'  => 'darth.vader'
+    );
+    $this->user_model->insert($user);
+
+    # SQL: INSERT INTO `bf_users` (email, username, created_on) VALUES ('darth@theempire.com', 'darth.vader', 1321645674);
+
 
 Returns an INT ID of the new record on success, or <tt>FALSE</tt> on failure.
 
@@ -243,22 +257,22 @@ Returns an INT ID of the new record on success, or <tt>FALSE</tt> on failure.
 
 Allows for inserting more than one record at a time. Works just like CodeIgniter’s stock method, but handles setting the table name for you.
 
-```html+php
-$data = array(
-   array(
-      'title' => 'My title' ,
-      'name' => 'My Name' ,
-      'date' => 'My date'
-   ),
-   array(
-      'title' => 'Another title' ,
-      'name' => 'Another Name' ,
-      'date' => 'Another date'
-   )
-);
 
-$this->db->insert_batch('mytable', $data);
-```
+    $data = array(
+       array(
+          'title' => 'My title' ,
+          'name' => 'My Name' ,
+          'date' => 'My date'
+       ),
+       array(
+          'title' => 'Another title' ,
+          'name' => 'Another Name' ,
+          'date' => 'Another date'
+       )
+    );
+
+    $this->db->insert_batch('mytable', $data);
+
 
 
 
@@ -266,15 +280,14 @@ $this->db->insert_batch('mytable', $data);
 
 Updates an existing record in the database by ID. Will set the correct time for the <tt>modified_on</tt> field, if the model requires it.
 
-```html+php
-$user = array(
-    'email'     => 'dart@theempire.com',
-    'username'  => 'darth.vader'
-);
-$this->user_model->update($user_id, $user);
+    $user = array(
+        'email'     => 'dart@theempire.com',
+        'username'  => 'darth.vader'
+    );
+    $this->user_model->update($user_id, $user);
 
-# SQL: UPDATE `bf_users` SET email='darth@theempire.com', username='darth.vader', modified_on=1321645674 WHERE id=1;
-```
+    # SQL: UPDATE `bf_users` SET email='darth@theempire.com', username='darth.vader', modified_on=1321645674 WHERE id=1;
+
 
 Returns a boolean <tt>TRUE/FALSE</tt> on success/failure.
 
@@ -283,37 +296,37 @@ Returns a boolean <tt>TRUE/FALSE</tt> on success/failure.
 
 Updates a single record in the database by a key/value pair. Will set the correct time for the <tt>modified_on</tt> field, if the model requires it.
 
-```html+php
-$user = array(
-    'email'     => 'dart@theempire.com',
-    'username'  => 'darth.vader'
-);
-$this->user_model->update('is_father', 1, $user);
 
-# SQL: UPDATE `bf_users` SET email='darth@theempire.com', username='darth.vader', modified_on=1321645674 WHERE is_father=1;
-```
+    $user = array(
+        'email'     => 'dart@theempire.com',
+        'username'  => 'darth.vader'
+    );
+    $this->user_model->update('is_father', 1, $user);
+
+    # SQL: UPDATE `bf_users` SET email='darth@theempire.com', username='darth.vader', modified_on=1321645674 WHERE is_father=1;
+
 
 
 ### <tt>update_batch()</tt>
 
 Updates multiple records with a single method call.
 
-```html+php
-$data = array(
-   array(
-      'title' => 'My title' ,
-      'name' => 'My Name 2' ,
-      'date' => 'My date 2'
-   ),
-   array(
-      'title' => 'Another title' ,
-      'name' => 'Another Name 2' ,
-      'date' => 'Another date 2'
-   )
-);
 
-$this->model->update_batch($data, 'title');
-```
+  $data = array(
+     array(
+        'title' => 'My title' ,
+        'name' => 'My Name 2' ,
+        'date' => 'My date 2'
+     ),
+     array(
+        'title' => 'Another title' ,
+        'name' => 'Another Name 2' ,
+        'date' => 'Another date 2'
+     )
+  );
+
+  $this->model->update_batch($data, 'title');
+
 
 The first parameter is an array of values. The second parameter is the where key.
 
@@ -324,12 +337,11 @@ The first parameter is an array of values. The second parameter is the where key
 
 Deletes a single record from the database. If <tt>$soft_deletes</tt> are on, then will just set the <tt>deleted</tt> field to <tt>1</tt>. Otherwise, will permanently delete the record from the database.
 
-```html+php
-$this->user_model->delete($user_id);
+    $this->user_model->delete($user_id);
 
-# SQL w/ soft deletes: UPDATE bf_users SET deleted=1 WHERE id=$user_id;
-# SQL w/out soft deletes: DELETE FROM bf_users WHERE id=$user_id;
-```
+    # SQL w/ soft deletes: UPDATE bf_users SET deleted=1 WHERE id=$user_id;
+    # SQL w/out soft deletes: DELETE FROM bf_users WHERE id=$user_id;
+
 
 Returns a boolean <tt>TRUE/FALSE</tt> on success/failure.
 
@@ -355,18 +367,15 @@ $this->model->delete($wheres);
 
 Checks to see if a given field/value combination would be unique in the table.
 
-```html+php
-$this->user_model->is_unique('email', 'darth@theempire.com');
-```
+    $this->user_model->is_unique('email', 'darth@theempire.com');
 
 
 ### <tt>count_all()</tt>
 
 Counts all records in the table.
 
-```html+php
-$this->user_model->count_all();
-```
+    $this->user_model->count_all();
+
 
 Returns an INT containing the number of results, or FALSE.
 
@@ -375,9 +384,8 @@ Returns an INT containing the number of results, or FALSE.
 
 Counts the number of elements that match the field/value pair.
 
-```html+php
-$this->user_model->count_by('delete', 1);
-```
+    $this->user_model->count_by('delete', 1);
+
 
 Returns an INT containing the number of results, or FALSE.
 
@@ -387,20 +395,67 @@ Returns an INT containing the number of results, or FALSE.
 
 A convenience method to return only a single field of the specified row. The first parameter is the ID of the row to search in. The second parameter is the column to return the value of.
 
-```html+php
-$this->user_model->get_field($user_id, 'email');
-```
+    $this->user_model->get_field($user_id, 'email');
+
 
 Returns the value of the row's field, or FALSE.
 
+## Return Types
 
+You can temporarily override the type of records returned by the model by using the folliwing commands. This allows you to use objects as a default since they consume less memory, but ask for the results as an array for a single method that you need the extra flexibilty arrays provide. 
+
+### <tt>as_array()</tt>
+
+A chainable method that specifies the model should return the results as an array (for single results) or an array of arrays (for multiple rows). This overrides the models <tt>$result_type</tt> class variable.
+
+### <tt>as_object()</tt>
+
+A chainable method that specifies the model should return the results as an object (for single results) or an array of objects (for multiple rows). This overrides the models <tt>$result_type</tt> class variable.
+
+### <tt>as_json()</tt>
+
+A chainable method that specifies the model should return the results as a JSON object suitable for returning in AJAX methods. This overrides the models <tt>$result_type</tt> class variable.
 
 =
 ## Chainable Methods
 
-Thanks to CodeIgniter's [ActiveRecord](http://codeigniter.com/user_guide/database/active_record.html) library, it is very simply to modify the BF_Model's methods. This can be done through either chainable methods or by extending methods.
+Thanks to CodeIgniter's [ActiveRecord](http://ellislab.com/codeigniter/user-guide/database/active_record.html) library, it is very simply to modify the BF_Model's methods. This can be done through either chainable methods or by extending methods.
 
 Chainable methods are a feature of PHP 5 and higher that allow you to return the results of one function into another, and to keep this 'chain' of events continuing through several functions. Bonfire duplicates several of the stock ActiveRecord methods in BF_Model to make it simple and elegant to customize your queries.
+
+Bonfire's model supports chaining for most of the ActiveRecord methods available, including: 
+
+* select
+* select_max
+* select_min
+* select_avg
+* select_sum
+* distinct
+* from
+* join
+* where
+* or_where
+* where_in
+* or_where_in
+* where_not_in
+* or_where_not_in
+* like
+* not_like
+* or_like
+* or_not_like
+* group_by
+* having
+* or_having
+* limit
+* offset
+* set
+
+All of these methods accept the same parameters as their [CodeIgniter](http://ellislab.com/codeigniter/user-guide/database/active_record.html) counterparts. These are included for the sole reason of making your syntax more expressive. You can now do things like: 
+
+    $this->user_model->where('city', 'Detroit')
+                     ->or_where('city', 'Cleveland')
+                     ->join('tour_dates', 'x on y')
+                     ->find_all();
 
 
 
@@ -412,97 +467,24 @@ The first parameter is the field to match against. The second parameter is the v
 
 Accepts any of the standard CodeIgniter ActiveRecord where statements.
 
-```html+php
-$this->user_model->where('email', 'darth@theempire.com');
-$this->user_model->where('email !=', 'darth@theempire.com');
-$this->user_model->where( array('email' => 'darth@theempire.com') );
 
-$this->user_model->where('email', 'darth@theempire.com')
-                 ->find_all();
-```
+    $this->user_model->where('email', 'darth@theempire.com');
+    $this->user_model->where('email !=', 'darth@theempire.com');
+    $this->user_model->where( array('email' => 'darth@theempire.com') );
+
+    $this->user_model->where('email', 'darth@theempire.com')
+                     ->find_all();
+
 
 You can also pass an array of field/value pairs as the first parameter. In this case, the second parameter is ignored.
 
-```html+php
-$wheres = array(
-    ‘active’        => 1,
-    ‘deleted’   => 0
-);
-$results = $this->model->where($wheres)->find_all();
-```
 
+    $wheres = array(
+        ‘active’        => 1,
+        ‘deleted’   => 0
+    );
+    $results = $this->model->where($wheres)->find_all();
 
-### <tt>select()</tt>
-
-Sets the select portion of the query in a chainable format. Can be used with any read-type queries (find, find_all, etc).
-
-The only parameter is a string with the columns to return from each record.
-
-```html+php
-$this->user_model->select('id, email, username')
-                 ->find_all();
-```
-
-
-
-### <tt>limit()</tt>
-
-Sets the limit portion of the query in a chainable format. Can be used with any read-type queries (find, find_all, etc).
-
-The first parameters is the number of items to limit results to. The second (optional) parameter is the number of records to offset the result by.
-
-```html+php
-$this->user_model->limit(20, 0)
-                 ->find_all();
-```
-
-
-### <tt>join()</tt>
-
-Allows tables to be joined in a chainable format.
-
-```html+php
-$results = $this->model->join(‘roles’, ‘roles.id = users.role_id’, ‘left’)->find($id);
-```
-
-The first parameter is the table name to join. The second parameter is the join connection statement. The third parameter is the type of join to use.
-
-
-
-### <tt>order_by()</tt>
-
-Inserts a chainable order_by method from either a string or an array of field/order combinations. Can be used with any read-type queries (find, find_all, etc).
-
-If the $field value is an array, it should look like:
-
-         array(
-            'field1' => 'asc',
-            'field2' => 'desc'
-         );
-
-```html+php
-$this->user_model->order_by('email', 'asc')
-                 ->find_all();
-
-$this->user_model->order_by( array(
-                                'email'     => 'asc',
-                                'username'  => 'desc'
-                            ) )
-                 ->find_all();
-```
-
-
-### Combining the Chains
-
-Any or all of the chainable methods can be used in any order within a call.
-
-```html+php
-$this->user_model->select('id, email, 'username')
-                 ->where('deleted', 0)
-                 ->limit(20, 0)
-                 ->order_by('created_on', 'asc')
-                 ->find_all();
-```
 
 
 ## Extending Methods
@@ -534,12 +516,10 @@ public function find($id=null)
 
 You can modify a query in your model for a single use by using CodeIgniter's ActiveRecord commands in your controllers. Since BF_Model uses the ActiveRecord commands, the changes in your controller will affect the results of the next query in your model.
 
-```html+php
-// In your controller.
 
-$this->db->join('other_table', 'link_field = users.id', 'left');
-$user = $this->user_model->find($user_id);
-```
+    // In your controller.
+    $this->db->join('other_table', 'link_field = users.id', 'left');
+    $user = $this->user_model->find($user_id);
 
 
 
