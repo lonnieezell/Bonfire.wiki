@@ -1,66 +1,66 @@
-## 1 Model Overviews
+## Bonfire Models
 
 Keeping with the MVC spirit, Bonfire uses Models to allow you interact with your database in a simple, consistent manner. By using the **BF_Model** as the base class for all of your models, you can very quickly setup a simple model capable of finding records, creating new and editing existing records, deleting records, checking if a key/value is unique in this table, counting the results, and more.
 
 BF_Model acts as a middleman layer to between your models and CodeIgniter's standard Model class, working hand-in-hand with ActiveRecord query builder. If you don't need any special queries, your can have a working model in just a handful of lines.
 
-### 1.1 Is it an ORM?
+### Is it an ORM?
 
 BF_Model is not an ORM. While ORM's have their place, Bonfire does not ship with one included.
 
 
-<a name="skeleton"></a>
-## 2 A Skeleton Model
+
+## A Skeleton Model
 
 To get started with a new model, you can use the following skeleton file:
 
 
 ```html+php
-	class X_model extends BF_Model {
-	
-		protected $table	= 'table_name';
-		protected $key		= 'id';
-		protected $soft_deletes	= false;
-		protected $date_format	= 'datetime';
-		protected $log_user		= FALSE;
-		
-		protected $set_created	= true;
-		protected $created_field	= 'created_on';
-		protected $created_by_field = 'created_by';
-		
-		protected $set_modified		= false;
-		protected $modified_field	= 'modified_on';
-		protected $modified_by_field = 'modified_by';
-		
+    class X_model extends BF_Model {
+    
+        protected $table    = 'table_name';
+        protected $key      = 'id';
+        protected $soft_deletes = false;
+        protected $date_format  = 'datetime';
+        protected $log_user     = FALSE;
+        
+        protected $set_created  = true;
+        protected $created_field    = 'created_on';
+        protected $created_by_field = 'created_by';
+        
+        protected $set_modified     = false;
+        protected $modified_field   = 'modified_on';
+        protected $modified_by_field = 'modified_by';
+        
           // Observers
-		protected $before_insert	= array();
-		protected $after_insert		= array();
-		protected $before_update	= array();
-		protected $after_update		= array();
-		protected $before_find		= array();
-		protected $after_find		= array();
-		protected $before_delete	= array();
-		protected $after_delete		= array();
-	
-	}
+        protected $before_insert    = array();
+        protected $after_insert     = array();
+        protected $before_update    = array();
+        protected $after_update     = array();
+        protected $before_find      = array();
+        protected $after_find       = array();
+        protected $before_delete    = array();
+        protected $after_delete     = array();
+    
+    }
 ```
 
-This is the bare minimum needed to take advantage of BF_Model's built-in functions.	 Model_name is the name of your class and follows the same rules as [CodeIgniter models](http://codeigniter.com/user_guide/general/models.html).
+This is the bare minimum needed to take advantage of BF_Model's built-in functions.  Model_name is the name of your class and follows the same rules as [CodeIgniter models](http://codeigniter.com/user_guide/general/models.html).
 
 BF_Model supports quite a few ways to customize how your class works with the database.
 
-<a name="table"></a>
-### 2.1 <tt>$table</tt>
+
+### <tt>$table</tt>
 
 The var <tt>$table</tt> should be set to the name of the table in your database. If you database is set to use a prefix (Bonfire defaults to a <tt>bf_</tt> prefix), you should leave the prefix off. So a table named <tt>bf_users</tt> should be entered as <tt>users</tt>.
 
-<a name="key"></a>
-### 2.2 <tt>$key</tt>
+
+### <tt>$key</tt>
 
 The var <tt>$key</tt> should be the name of the primary key for your table. BF_Model requires that your table has primary key. If it doesn't you should extend Model and will need to write your own methods to interface with the database. The <tt>$key</tt> is expected to be linked to an INT field.
 
-<a name="soft_deletes"></a>
-### 2.3 <tt>$soft_deletes</tt>
+
+### <tt>$soft_deletes</tt>
 
 Bonfire uses the concept of *soft deletes* that will set a flag that an item has been deleted instead of actually deleting the item. This allows you to later restore the user in case the deletion was accidental, or to keep a permanent record of any sensitive information, like transaction records.
 
@@ -71,52 +71,52 @@ If <tt>$soft_deletes == TRUE</tt>, Bonfire will automatically update the record 
 If <tt>$soft_deletes == FALSE</tt>, the record will be permanently deleted from the database.
 
 
-### 2.4 <tt>$date_format</tt>
+### <tt>$date_format</tt>
 
 Determines the type of field that is used to store created and modified dates. The possible values are:
 
-- ‘int’	- A Unix integer timestamp.
+- ‘int’ - A Unix integer timestamp.
 - ‘datetime’ Is a MySQL Datetime field. ( YYYY-MM-DD HH:MM:SS )
 - ‘date’ is a MySQL Date field. ( YYYY-MM-DD )
 
 While ‘int’ seems to be one of the most common amongst PHP developers, datetime should be at least considered since it makes inspecting your data within the database much easier to interpret, though it does take a little bit more work during the script execution.
 
 
-### 2.5 <tt>$set_created</tt>
+### <tt>$set_created</tt>
 
 Bonfire can automatically set your created on dates and times for you, in the format specified through <tt>$date_format</tt>. To use this, your table must have a <tt>created_on</tt> field of the proper type.
 
 If <tt>$set_created == TRUE</tt>, Bonfire will set the <tt>created_on</tt> field value for you at the time of an <tt>insert()</tt> call.
 
 
-### 2.6 <tt>$set_modified</tt>
+### <tt>$set_modified</tt>
 
 Bonfire can automatically set your modified on dates and times for you, in the format specified through <tt>$date_format</tt>. To use this, your table must have a <tt>modified_on</tt> field of the proper type.
 
 If <tt>$set_created == TRUE</tt>, Bonfire will set the <tt>created_on</tt> field value for you at the time of an <tt>insert()</tt> call.
 
-### 2.7 <tt>$created_field</tt> & <tt>$modified_field</tt>
+### <tt>$created_field</tt> & <tt>$modified_field</tt>
 
 <tt>created_field</tt> and <tt>modified_field</tt> specify the name of the field that the time is inserted into. Defaults to *created_on* and *modified_on*.
 
 
-### 2.8 <tt>$log_user</tt>
+### <tt>$log_user</tt>
 
 <tt>log_user</tt> provides a way to keep a small activity trail of actions related to each record.  When TRUE, it will populate a field in the record with the user id. This applies to the <tt>insert</tt>, <tt>update</tt> and <tt>deleted</tt> commands, and their related methods, like <tt>update_by</tt>.
 
 The name of the fields to store the user id in can be set by changing the <tt>created_by_field</tt>, <tt>modified_by_field</tt> and <tt>deleted_by_field</tt> values. They default to <tt>created_by</tt>, <tt>modified_by</tt> and <tt>deleted_by</tt>, respectively.
 
-### 2.9 <tt>$escape</tt>
+### <tt>$escape</tt>
 
 When FALSE, the <tt>select()</tt> method will not try to protect your field names with backticks. This is useful if you need a compound statement.
 
 
-### 2.10 <tt>$db_con</tt>
+### <tt>$db_con</tt>
 
 holds the database connection details for this model only. Can be either a string or an array as per the [CodeIgniter manual](http://codeigniter.com/user_guide/database/connecting.html). This is useful if you have a single model that needs to use a database connection different than the rest, like a logging class.
 
-<a name="methods"></a>
-## 3 Provided Methods
+
+## Provided Methods
 
 By using the skeleton file, you get a number of methods ready to use on your model. All of these methods can be overriden in your own model if you need to customize them by joining other tables, processing the results before handing off to the controller, etc.
 
@@ -131,16 +131,16 @@ If you need to do additional processing, join tables, etc than you can do that i
 
 ```html+php
 class User_model extends BF_Model {
-	public function find_all()
-	{
-		$this->db->join(...);
-		return parent::find_all();
-	}
+    public function find_all()
+    {
+        $this->db->join(...);
+        return parent::find_all();
+    }
 }
 ```
 
 
-### 3.1 <tt>find()</tt>
+### <tt>find()</tt>
 
 The <tt>find()</tt> method is used to locate a single record based on it's <tt>id</tt>.
 
@@ -153,7 +153,7 @@ echo $user->username;
 Returns an object with the results if found, or <tt>FALSE</tt> if not found.
 
 
-### 3.2 <tt>find_by()</tt>
+### <tt>find_by()</tt>
 
 A convenience method that combines the <tt>where()</tt> and <tt>find()</tt> methods. Expects to return a single result, so you should search on a field that will have unique values.
 
@@ -178,7 +178,7 @@ $user = $this->user_model->find( array('email'=>'darth@theempire.com', 'deleted'
 ```
 
 
-### 3.3 <tt>find_all()</tt>
+### <tt>find_all()</tt>
 
 Locates all records in the table.
 
@@ -190,19 +190,19 @@ If you need to modify the search criteria you can use any of the <a href="#chain
 
 ```html+php
 $users = $this->user_model->where('deleted', 1)
-						  ->limit(25)
-						  ->find_all();
+                          ->limit(25)
+                          ->find_all();
 
 foreach ($users as $user)
 {
-	echo $user->username;
+    echo $user->username;
 }
 ```
 
 Returns an array of objects where each object holds the results of a single record.
 
 
-### 3.4 <tt>find_all_by()</tt>
+### <tt>find_all_by()</tt>
 
 Locates all records matching certain criteria. This is a convenience method for using a <tt>where()</tt> and a <tt>find_all()</tt> in one command.
 
@@ -221,14 +221,14 @@ $this->user_model->find_all_by( array('email'=>'darth@theempire.com', 'deleted'=
 Returns an array of objects where each object holds the results of a single record.
 
 
-### 3.5 <tt>insert()</tt>
+### <tt>insert()</tt>
 
 Creates a new record. Will set the <tt>created_on</tt> field if the model is setup to allow that. The first parameter should be an associative array of field/values to insert.
 
 ```html+php
 $user = array(
-	'email'		=> 'dart@theempire.com',
-	'username'	=> 'darth.vader'
+    'email'     => 'dart@theempire.com',
+    'username'  => 'darth.vader'
 );
 $this->user_model->insert($user);
 
@@ -239,7 +239,7 @@ Returns an INT ID of the new record on success, or <tt>FALSE</tt> on failure.
 
 
 
-### 3.6 <tt>insert_batch()</tt>
+### <tt>insert_batch()</tt>
 
 Allows for inserting more than one record at a time. Works just like CodeIgniter’s stock method, but handles setting the table name for you.
 
@@ -261,15 +261,15 @@ $this->db->insert_batch('mytable', $data);
 ```
 
 
-<a name="update"></a>
-### 3.7 <tt>update()</tt>
+
+### <tt>update()</tt>
 
 Updates an existing record in the database by ID. Will set the correct time for the <tt>modified_on</tt> field, if the model requires it.
 
 ```html+php
 $user = array(
-	'email'		=> 'dart@theempire.com',
-	'username'	=> 'darth.vader'
+    'email'     => 'dart@theempire.com',
+    'username'  => 'darth.vader'
 );
 $this->user_model->update($user_id, $user);
 
@@ -278,15 +278,15 @@ $this->user_model->update($user_id, $user);
 
 Returns a boolean <tt>TRUE/FALSE</tt> on success/failure.
 
-<a name="update_where"></a>
-### 3.8 <tt>update_where()</tt>
+
+### <tt>update_where()</tt>
 
 Updates a single record in the database by a key/value pair. Will set the correct time for the <tt>modified_on</tt> field, if the model requires it.
 
 ```html+php
 $user = array(
-	'email'		=> 'dart@theempire.com',
-	'username'	=> 'darth.vader'
+    'email'     => 'dart@theempire.com',
+    'username'  => 'darth.vader'
 );
 $this->user_model->update('is_father', 1, $user);
 
@@ -294,7 +294,7 @@ $this->user_model->update('is_father', 1, $user);
 ```
 
 
-### 3.9 <tt>update_batch()</tt>
+### <tt>update_batch()</tt>
 
 Updates multiple records with a single method call.
 
@@ -319,8 +319,8 @@ The first parameter is an array of values. The second parameter is the where key
 
 
 
-<a name="delete"></a>
-### 3.10 <tt>delete()</tt>
+
+### <tt>delete()</tt>
 
 Deletes a single record from the database. If <tt>$soft_deletes</tt> are on, then will just set the <tt>deleted</tt> field to <tt>1</tt>. Otherwise, will permanently delete the record from the database.
 
@@ -335,7 +335,7 @@ Returns a boolean <tt>TRUE/FALSE</tt> on success/failure.
 
 
 
-###  3.11 <tt>delete_where()</tt>
+###  <tt>delete_where()</tt>
 
 Deletes one or more records that match certain requirements. If <code>$soft_deletes == true</code>, will set the <tt>deleted</tt> field to 1, otherwise will delete the record permenantly.
 
@@ -343,15 +343,15 @@ The first parameter accepts an array of key/value pairs to form the ‘where’ 
 
 ~~~~
 $wheres = array(
-	‘active’	=> 0,
-	‘last_login’ => ‘< ‘. time()
+    ‘active’    => 0,
+    ‘last_login’ => ‘< ‘. time()
 );
 $this->model->delete($wheres);
 ~~~~
 
 
-<a name="is_unique"></a>
-### 3.12 <tt>is_unique()</tt>
+
+### <tt>is_unique()</tt>
 
 Checks to see if a given field/value combination would be unique in the table.
 
@@ -360,8 +360,7 @@ $this->user_model->is_unique('email', 'darth@theempire.com');
 ```
 
 
-<a name="count_all"></a>
-### 3.13 <tt>count_all()</tt>
+### <tt>count_all()</tt>
 
 Counts all records in the table.
 
@@ -371,8 +370,8 @@ $this->user_model->count_all();
 
 Returns an INT containing the number of results, or FALSE.
 
-<a name="count_by"></a>
-### 3.12 <tt>count_by()</tt>
+
+### <tt>count_by()</tt>
 
 Counts the number of elements that match the field/value pair.
 
@@ -383,8 +382,8 @@ $this->user_model->count_by('delete', 1);
 Returns an INT containing the number of results, or FALSE.
 
 
-<a name="get_field"></a>
-### 3.13 <tt>get_field()</tt>
+
+### <tt>get_field()</tt>
 
 A convenience method to return only a single field of the specified row. The first parameter is the ID of the row to search in. The second parameter is the column to return the value of.
 
@@ -396,16 +395,16 @@ Returns the value of the row's field, or FALSE.
 
 
 
-<a name="chainable_methods"></a>
-## 4 Chainable Methods
+=
+## Chainable Methods
 
 Thanks to CodeIgniter's [ActiveRecord](http://codeigniter.com/user_guide/database/active_record.html) library, it is very simply to modify the BF_Model's methods. This can be done through either chainable methods or by extending methods.
 
 Chainable methods are a feature of PHP 5 and higher that allow you to return the results of one function into another, and to keep this 'chain' of events continuing through several functions. Bonfire duplicates several of the stock ActiveRecord methods in BF_Model to make it simple and elegant to customize your queries.
 
 
-<a name="where"></a>
-### 4.1 <tt>where()</tt>
+
+### <tt>where()</tt>
 
 Modifies the query to a specific <tt>where</tt> condition. Can be used with any of the read-type queries (find, find_all, etc).
 
@@ -419,21 +418,21 @@ $this->user_model->where('email !=', 'darth@theempire.com');
 $this->user_model->where( array('email' => 'darth@theempire.com') );
 
 $this->user_model->where('email', 'darth@theempire.com')
-				 ->find_all();
+                 ->find_all();
 ```
 
 You can also pass an array of field/value pairs as the first parameter. In this case, the second parameter is ignored.
 
 ```html+php
 $wheres = array(
-	‘active’		=> 1,
-	‘deleted’	=> 0
+    ‘active’        => 1,
+    ‘deleted’   => 0
 );
 $results = $this->model->where($wheres)->find_all();
 ```
 
-<a name="select"></a>
-### 4.2 <tt>select()</tt>
+
+### <tt>select()</tt>
 
 Sets the select portion of the query in a chainable format. Can be used with any read-type queries (find, find_all, etc).
 
@@ -441,12 +440,12 @@ The only parameter is a string with the columns to return from each record.
 
 ```html+php
 $this->user_model->select('id, email, username')
-				 ->find_all();
+                 ->find_all();
 ```
 
 
-<a name="limit"></a>
-### 4.3 <tt>limit()</tt>
+
+### <tt>limit()</tt>
 
 Sets the limit portion of the query in a chainable format. Can be used with any read-type queries (find, find_all, etc).
 
@@ -454,11 +453,11 @@ The first parameters is the number of items to limit results to. The second (opt
 
 ```html+php
 $this->user_model->limit(20, 0)
-				 ->find_all();
+                 ->find_all();
 ```
 
 
-### 4.4 <tt>join()</tt>
+### <tt>join()</tt>
 
 Allows tables to be joined in a chainable format.
 
@@ -469,27 +468,27 @@ $results = $this->model->join(‘roles’, ‘roles.id = users.role_id’, ‘le
 The first parameter is the table name to join. The second parameter is the join connection statement. The third parameter is the type of join to use.
 
 
-<a name="order_by"></a>
-### 4.5 <tt>order_by()</tt>
+
+### <tt>order_by()</tt>
 
 Inserts a chainable order_by method from either a string or an array of field/order combinations. Can be used with any read-type queries (find, find_all, etc).
 
 If the $field value is an array, it should look like:
 
-		 array(
-		 	'field1' => 'asc',
-		 	'field2' => 'desc'
-		 );
+         array(
+            'field1' => 'asc',
+            'field2' => 'desc'
+         );
 
 ```html+php
 $this->user_model->order_by('email', 'asc')
-				 ->find_all();
+                 ->find_all();
 
 $this->user_model->order_by( array(
-								'email' 	=> 'asc',
-								'username'	=> 'desc'
-							) )
-				 ->find_all();
+                                'email'     => 'asc',
+                                'username'  => 'desc'
+                            ) )
+                 ->find_all();
 ```
 
 
@@ -499,14 +498,14 @@ Any or all of the chainable methods can be used in any order within a call.
 
 ```html+php
 $this->user_model->select('id, email, 'username')
-				 ->where('deleted', 0)
-				 ->limit(20, 0)
-				 ->order_by('created_on', 'asc')
-				 ->find_all();
+                 ->where('deleted', 0)
+                 ->limit(20, 0)
+                 ->order_by('created_on', 'asc')
+                 ->find_all();
 ```
 
-<a name="extending"></a>
-## 5 Extending Methods
+
+## Extending Methods
 
 While it is possible to modify the query via the chainable methods any time you need results in your controller, it is highly recommended to extend the model's methods to bring you the results you need. This keeps all of your changes to queries in a single place.
 
@@ -518,20 +517,20 @@ To extend an existing method, you simply create a new method in your model that 
 // Extend the existing functionality.
 public function find($id=null)
 {
-	$result = parent::find($id);
+    $result = parent::find($id);
 
-	if ($result)
-	{
-		$result->display_name = $this->format_name($result);
-	}
+    if ($result)
+    {
+        $result->display_name = $this->format_name($result);
+    }
 
-	return $result;
+    return $result;
 }
 ```
 
 
-<a name="in_controller"></a>
-## 6 Modify Query in Controller
+
+## Modify Query in Controller
 
 You can modify a query in your model for a single use by using CodeIgniter's ActiveRecord commands in your controllers. Since BF_Model uses the ActiveRecord commands, the changes in your controller will affect the results of the next query in your model.
 
@@ -544,7 +543,7 @@ $user = $this->user_model->find($user_id);
 
 
 
-## 7 Observers
+## Observers
 
 Observers provide a simple and convenient method for your models to change portions of the data at certain execution points within a model’s interaction. This can be very handy for adding in the created_on time before inserting a record, or deleting related records in other tables whenever a user is deleted.
 
@@ -570,12 +569,12 @@ To observe an event and have your methods called you simply add the method name 
 ```html+php
 protected function set_created_on($row)
 {
-	if (!array_key_exists($this->created_field, $row))
-	{
-		$row[$this->created_field] = $this->set_date();
-	}
+    if (!array_key_exists($this->created_field, $row))
+    {
+        $row[$this->created_field] = $this->set_date();
+    }
 
-	return $row;
+    return $row;
 }
 ```
 
