@@ -11,6 +11,8 @@ New Features:
 - [New Folder Structure](https://github.com/ci-bonfire/Bonfire/wiki/07_Site-Structure)
 - The password hash changes from SHA1 (salted, but not iterated) to [phpass](http://www.openwall.com/phpass/) libraries. When on PHP 5.3 or with the Suhosin patch installed, Blowfish encryption is used. If bcrypt is not available, will fallback to extended DES-based hashes, or even to phpass' provided (but slower) hash method, if necessary.
 - [MY_Model](https://github.com/ci-bonfire/Bonfire/wiki/07_Bonfire-Models) now supports Observer methods that allow your model to more easily hook into the default operations without having to rewrite the code.
+- MY_Model now supports protecting attributes so they can never be set or updated.
+- MY_Model handles return types differently now. Instead of passing to the functions, it's a class var that each model can set. Defaults to object. Can use new scope methods 'as_array', 'as_object()' and 'as_json()' within a call to change the output type temporarily.
 
 Closes named issues:
 - #598 - Fix password help message for number required
