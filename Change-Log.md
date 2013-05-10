@@ -2,6 +2,7 @@
 
 ### develop branch - 0.7-dev
 
+- Minimum PHP version changed to 5.3 
 - Updated CodeIgniter to version 2.1.3
 - Updated Bootstrap to version 2.1.1
 - Updated .htaccess sections taken from html5boilerplate, supporting the new Apache 2.4.
@@ -13,6 +14,7 @@ New Features:
 - [MY_Model](https://github.com/ci-bonfire/Bonfire/wiki/07_Bonfire-Models) now supports Observer methods that allow your model to more easily hook into the default operations without having to rewrite the code.
 - MY_Model now supports protecting attributes so they can never be set or updated.
 - MY_Model handles return types differently now. Instead of passing to the functions, it's a class var that each model can set. Defaults to object. Can use new scope methods 'as_array', 'as_object()' and 'as_json()' within a call to change the output type temporarily.
+- Template library's parser now includes the [Lex template language](https://github.com/pyrocms/lex) when $parse_views == TRUE in the Template.php library.
 
 Closes named issues:
 - #598 - Fix password help message for number required
