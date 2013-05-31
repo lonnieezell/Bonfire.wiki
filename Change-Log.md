@@ -20,6 +20,7 @@ Closes named issues:
 - #598 - Fix password help message for number required
 - #557 - When logging in, check the user isn't banned
 - #489 - users index: form buttons only worked for English users
+- #575 - Add bf_action_edit and bf_action_undo to language file
 - #580 - Add Portugese language for activities module
 - #583 - Set display name when entered in the self-service user registration form
 - #613 - module builder: SQL error while creating field type 'enum' and 'a', 'b', 'c' as values
