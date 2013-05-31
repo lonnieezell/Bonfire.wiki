@@ -41,7 +41,7 @@ Closes named issues:
 - #767 - Don't allow deleting the default role, it causes problems
 - #785 - email activation can fail with "The URI you submitted has disallowed characters"
 
-Additional fixes:
+Additional changes:
 - database backup - fix effect of yes/no dropdowns for languages other than English
 - database backup: .gzip doesn't work very well; use .gz instead
 - Template::redirect() - fix escaping of url [XSS?]
@@ -57,6 +57,7 @@ Additional fixes:
 - fix "remember me" in modal_login
 - ctrl+s should not perform dangerous actions like deleting tables, because the user might have intended to invoke a harmless browser shortcut
 - tentatively standardized on `isset($_POST['save'])` when testing submit buttons.  It's not too ugly, especially when you understand the pitfalls of the alternatives.
+- $return_type removed from the user_model functions: find, find_all, and find_by. Use as_array() instead. 
 
 #### Upgrade notes
 
