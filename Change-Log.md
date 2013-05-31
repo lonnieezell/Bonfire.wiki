@@ -15,6 +15,7 @@ New Features:
 - MY_Model now supports protecting attributes so they can never be set or updated.
 - MY_Model handles return types differently now. Instead of passing to the functions, it's a class var that each model can set. Defaults to object. Can use new scope methods 'as_array', 'as_object()' and 'as_json()' within a call to change the output type temporarily.
 - Template library's parser now includes the [Lex template language](https://github.com/pyrocms/lex) when $parse_views == TRUE in the Template.php library.
+- Added get_filenames_by_extension() method to the file helper.
 
 Closes named issues:
 - #598 - Fix password help message for number required
