@@ -17,6 +17,7 @@ New Features:
 - Template library's parser now includes the [Lex template language](https://github.com/pyrocms/lex) when $parse_views == TRUE in the Template.php library.
 - Added get_filenames_by_extension() method to the file helper.
 - MY_Controller file no longer used as we have split each controller into their own class file in application/core. This allows the HMVC autoloader to find them for us, and frees up the MY_Controller file for end-user only use.
+- New front-end theme that is simply the latest Bootstrap theme with a couple of small minor tweaks. 
 
 Closes named issues:
 - #598 - Fix password help message for number required
